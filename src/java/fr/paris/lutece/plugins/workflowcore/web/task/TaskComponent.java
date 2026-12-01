@@ -104,6 +104,8 @@ public abstract class TaskComponent implements ITaskComponent
             try
             {
                 BeanUtils.populate( config, request.getParameterMap( ) );
+                // the configuration is the one of this task, whatever the parameters of the request (idTask)
+                config.setIdTask( task.getId( ) );
 
                 String strApply = request.getParameter( PARAMETER_APPLY );
 
